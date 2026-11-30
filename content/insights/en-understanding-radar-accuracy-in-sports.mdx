@@ -1,0 +1,96 @@
+export const meta = {
+  "title": "Understanding Radar Accuracy in Sports",
+  "description": "Understand radar accuracy, resolution, repeatability, bias, and uncertainty in sports. A worked example and validation checklist show what a trustworthy performance claim should report.",
+  "coverImage": "/insights/en-understanding-radar-accuracy-in-sports.png",
+  "date": "2026-11-30",
+  "category": "Sports Radar",
+  "tags": [
+    "sports radar",
+    "measurement accuracy",
+    "repeatability",
+    "uncertainty",
+    "validation"
+  ],
+  "readingTime": "7 min read"
+};
+
+# Understanding Radar Accuracy in Sports
+
+A coach sees a ball-speed reading increase by 1 km/h and wants to celebrate progress. Before interpreting the change, ask whether both sessions measured the same quantity, whether the setup changed, and how much measurement variation the system produces.
+
+Edition 6 explains accuracy, resolution, repeatability, and uncertainty. The practical goal is to decide what evidence is needed before a sports-radar number supports a training decision.
+
+## Define the quantity before comparing results
+
+“Speed” is an incomplete measurement definition. A system might report radial speed, estimated total speed, speed at release, peak speed, or an average over a flight segment. Comparisons require the same definition and observation interval.
+
+NIST’s [discussion of method-defined measurements](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d4-measurand-defined-measurement-method) explains why the method and its implementation matter when reporting a result and uncertainty. For sports, record the target, measurement location or interval, processing method, units, and configuration version.
+
+Two devices can disagree because they observe different parts of a slowing ball’s flight. Establish a common measurement definition before labeling the difference an instrument error.
+
+## Four concepts to keep separate
+
+- **Accuracy:** closeness to the value of the quantity being measured. The [VIM definition](https://jcgm.bipm.org/vim/en/2.13.html) treats accuracy as a qualitative concept; a numeric claim needs a defined error statistic, uncertainty, or specified limit and conditions.
+- **Resolution:** the ability to distinguish nearby values or targets in the relevant measurement dimension. It does not describe the entire measurement error.
+- **Precision and repeatability:** agreement among repeated results under stated conditions. [VIM precision](https://jcgm.bipm.org/vim/en/2.15.html) concerns dispersion; NIST’s [terminology guidance](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology) describes repeatability under the same procedure, operator, instrument, location, and short-term conditions.
+- **Uncertainty:** a characterization of the range of values attributable to the measured quantity, based on available information. [VIM uncertainty](https://jcgm.bipm.org/vim/en/2.26.html) includes components associated with systematic effects and reference standards as well as statistical variation.
+
+A display’s decimal places establish none of these by themselves. When a supplier writes “accuracy ±1,” ask: one what, which metric, which statistic or limit, and under what conditions?
+
+## Consistent readings can share an offset
+
+Consider an idealized repeated measurement of a constant 100 km/h reference. Suppose three readings are 103, 104, and 105 km/h. These invented values illustrate the arithmetic; they are not athlete data or a device test.
+
+The mean is **104 km/h**, so the mean signed error relative to this reference is **+4 km/h**. The sample standard deviation of the readings is **1 km/h**. The mean absolute error is **4 km/h**.
+
+The small spread does not remove the offset. Nor does the sample standard deviation alone describe the uncertainty of a future measurement. This example assumes the reference is exact; a real comparison must include the reference’s uncertainty and other relevant contributions.
+
+Three invented readings cannot establish a correction for a product. A proposed correction should be evaluated over the intended operating range and checked with independent data before being used in training decisions.
+
+## Radar resolution is a different specification
+
+MathWorks’ [radar measurement guide](https://www.mathworks.com/help/radar/ug/measurement-accuracy-bias-and-resolution.html) separates resolution, noise-related estimation error, and bias. TI’s [chirp-configuration note](https://www.ti.com/lit/an/swra553a/swra553a.pdf) relates nominal range resolution to sweep bandwidth and velocity resolution to the observation schedule.
+
+For the ideal range relationship `delta_R = c / (2 × B)`, a hypothetical 4 GHz sweep with c approximately 300 million m/s yields 3.75 cm nominal range resolution. That is a target-separation calculation. It does not establish 3.75 cm position error, a speed-error limit, or jump-height uncertainty.
+
+A system can estimate a single target’s position more finely than a nominal resolution interval under suitable conditions. It can also suffer errors much larger than that interval. Ask for evidence for the final metric, rather than translating a bandwidth specification into an accuracy guarantee.
+
+## Build an error review around the full measurement
+
+Our proposed sports-pilot review would cover several possible contributors:
+
+- **Geometry:** orientation, mounting position, and any correction from radial motion to total speed.
+- **Timing and metric definition:** whether the reference and radar observe the same event and interval.
+- **Target selection:** whether the return belongs to the ball, athlete, or nearby equipment.
+- **Signal processing:** filtering, smoothing, interpolation, and whether a displayed value is observed or predicted.
+- **Reference and setup:** comparator calibration, reference uncertainty, alignment, and changes after reinstalling the sensor.
+
+These are evaluation questions, not measured error contributions for a particular device. Quantify the relevant contributions for the chosen method; do not simply add every possible effect or assume that every component is independent.
+
+## Test a coaching decision, not just one average
+
+For a proposed ball-speed pilot, first set the intended operating conditions and acceptable error for the coaching use. Then collect synchronized radar and appropriate reference measurements across the intended speeds, directions, and distances. Include a separate reinstallation series and document what changed.
+
+Report the number of attempted and valid events, mean signed error, mean absolute error or RMSE, error spread, and relevant percentiles with their definitions. Preserve missed events and wrong-target selections. Plot or review error against speed and geometry so an overall average cannot hide a poorly performing part of the envelope.
+
+If using held-out data to verify a correction, keep it separate from the data used to fit that correction. A strong correlation alone is insufficient: results can move together while maintaining a substantial offset.
+
+Finally, interpret an apparent improvement using uncertainty for the comparison being made. Shared calibration effects, changes in geometry, and ordinary athlete variation can affect a before-and-after result. A confidence interval for the mean of a test sample is not automatically an interval for the error of one future shot.
+
+## Evidence and limits
+
+The linked metrology and radar documents support definitions and measurement principles. The numerical examples are ideal calculations, and the sports-pilot procedure is an editorial proposal. This edition reports no new experimental sports validation or validated MicroDetect accuracy specification.
+
+A useful claim names the measured quantity, error measure or uncertainty, operating conditions, and failure rate. Next in this series: why sensor placement can make or break a measurement.
+
+[Read edition 5: Inside an FMCW Radar Sensor](/insights/en-inside-fmcw-radar-sensor)
+
+## Sources and further reading
+
+1. [JCGM VIM3: Measurement accuracy (2.13)](https://jcgm.bipm.org/vim/en/2.13.html).
+2. [JCGM VIM3: Measurement precision (2.15)](https://jcgm.bipm.org/vim/en/2.15.html).
+3. [JCGM VIM3: Measurement uncertainty (2.26)](https://jcgm.bipm.org/vim/en/2.26.html).
+4. [NIST TN 1297: Appendix D1, Terminology](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology).
+5. [NIST TN 1297: Appendix D4, Measurand defined by the measurement method](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d4-measurand-defined-measurement-method).
+6. [MathWorks: Measurement Accuracy, Bias, and Resolution](https://www.mathworks.com/help/radar/ug/measurement-accuracy-bias-and-resolution.html).
+7. [Texas Instruments: Programming Chirp Parameters in TI Radar Devices](https://www.ti.com/lit/an/swra553a/swra553a.pdf).

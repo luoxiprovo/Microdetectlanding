@@ -5,7 +5,7 @@
   "weeklyBatchSize": 2,
   "weeklyBatchRule": "Publish the next pending topic in activeProgram first: one Chinese and one English MDX article, each with a PNG cover. Preserve topics 1–36 as a deferred backlog. Do not backfill or publish that backlog during this 52-edition sports program. Skip a topic only when both language files and covers exist and completion is recorded. Stop when all 52 sports editions are complete.",
   "contentDirectory": "content/insights",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "completedFiles": [
     {
       "topicId": 1,
@@ -386,6 +386,26 @@
       "coverImage": "/insights/en-inside-fmcw-radar-sensor.png",
       "coverWorkflow": "deterministic-signal-chain-diagram",
       "program": "sports-radar-52-week-v2"
+    },
+    {
+      "topicId": 42,
+      "language": "zh-CN",
+      "file": "understanding-radar-accuracy-in-sports.mdx",
+      "title": "理解体育雷达的测量精度",
+      "completedAt": "2026-11-30",
+      "coverImage": "/insights/understanding-radar-accuracy-in-sports.png",
+      "coverWorkflow": "deterministic-measurement-example",
+      "program": "sports-radar-52-week-v2"
+    },
+    {
+      "topicId": 42,
+      "language": "en",
+      "file": "en-understanding-radar-accuracy-in-sports.mdx",
+      "title": "Understanding Radar Accuracy in Sports",
+      "completedAt": "2026-11-30",
+      "coverImage": "/insights/en-understanding-radar-accuracy-in-sports.png",
+      "coverWorkflow": "deterministic-measurement-example",
+      "program": "sports-radar-52-week-v2"
     }
   ],
   "topics": [
@@ -747,8 +767,11 @@
       "week": 6,
       "zhTitle": "理解体育雷达的测量精度",
       "enTitle": "Understanding Radar Accuracy in Sports",
-      "status": "pending",
-      "program": "sports-radar-52-week-v2"
+      "status": "completed",
+      "program": "sports-radar-52-week-v2",
+      "completedAt": "2026-11-30",
+      "zhFile": "understanding-radar-accuracy-in-sports.mdx",
+      "enFile": "en-understanding-radar-accuracy-in-sports.mdx"
     },
     {
       "id": 43,
@@ -1132,8 +1155,8 @@
     "editionCount": 52,
     "scope": "The approved 52-week sports radar plan, published before the preserved industrial backlog.",
     "startedAt": "2026-11-01",
-    "completedEditions": 5,
-    "nextTopicId": 42
+    "completedEditions": 6,
+    "nextTopicId": 43
   },
   "archivedSportsRadarPrograms": [
     {
