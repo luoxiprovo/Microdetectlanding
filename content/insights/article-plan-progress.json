@@ -5,7 +5,7 @@
   "weeklyBatchSize": 2,
   "weeklyBatchRule": "Publish the next pending topic in activeProgram first: one Chinese and one English MDX article, each with a PNG cover. Preserve topics 1–36 as a deferred backlog. Do not backfill or publish that backlog during this 52-edition sports program. Skip a topic only when both language files and covers exist and completion is recorded. Stop when all 52 sports editions are complete.",
   "contentDirectory": "content/insights",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-07",
   "completedFiles": [
     {
       "topicId": 1,
@@ -406,6 +406,26 @@
       "coverImage": "/insights/en-understanding-radar-accuracy-in-sports.png",
       "coverWorkflow": "deterministic-measurement-example",
       "program": "sports-radar-52-week-v2"
+    },
+    {
+      "topicId": 43,
+      "language": "zh-CN",
+      "file": "why-radar-sensor-placement-matters-in-sports.mdx",
+      "title": "为什么安装位置决定测量质量",
+      "completedAt": "2026-12-07",
+      "coverImage": "/insights/why-radar-sensor-placement-matters-in-sports.png",
+      "coverWorkflow": "deterministic-placement-geometry",
+      "program": "sports-radar-52-week-v2"
+    },
+    {
+      "topicId": 43,
+      "language": "en",
+      "file": "en-why-radar-sensor-placement-matters-in-sports.mdx",
+      "title": "Why Sensor Placement Can Make or Break a Measurement",
+      "completedAt": "2026-12-07",
+      "coverImage": "/insights/en-why-radar-sensor-placement-matters-in-sports.png",
+      "coverWorkflow": "deterministic-placement-geometry",
+      "program": "sports-radar-52-week-v2"
     }
   ],
   "topics": [
@@ -778,8 +798,11 @@
       "week": 7,
       "zhTitle": "为什么安装位置决定测量质量",
       "enTitle": "Why Sensor Placement Can Make or Break a Measurement",
-      "status": "pending",
-      "program": "sports-radar-52-week-v2"
+      "status": "completed",
+      "program": "sports-radar-52-week-v2",
+      "completedAt": "2026-12-07",
+      "zhFile": "why-radar-sensor-placement-matters-in-sports.mdx",
+      "enFile": "en-why-radar-sensor-placement-matters-in-sports.mdx"
     },
     {
       "id": 44,
@@ -1155,8 +1178,8 @@
     "editionCount": 52,
     "scope": "The approved 52-week sports radar plan, published before the preserved industrial backlog.",
     "startedAt": "2026-11-01",
-    "completedEditions": 6,
-    "nextTopicId": 43
+    "completedEditions": 7,
+    "nextTopicId": 44
   },
   "archivedSportsRadarPrograms": [
     {

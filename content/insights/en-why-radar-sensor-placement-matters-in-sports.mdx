@@ -1,0 +1,86 @@
+export const meta = {
+  "title": "Why Sensor Placement Can Make or Break a Measurement",
+  "description": "Understand how radar placement changes radial speed, coverage, obstruction, and multipath in sports. Includes a lateral-offset calculation and a repeatable installation test plan.",
+  "coverImage": "/insights/en-why-radar-sensor-placement-matters-in-sports.png",
+  "date": "2026-12-07",
+  "category": "Sports Radar",
+  "tags": [
+    "sports radar",
+    "sensor placement",
+    "radial velocity",
+    "multipath",
+    "validation"
+  ],
+  "readingTime": "7 min read"
+};
+
+# Why Sensor Placement Can Make or Break a Measurement
+
+Move a radar a few metres to the side of a training lane and the displayed speed may change even when the target’s motion does not. Raise the mount, rotate the enclosure, or place it near a reflecting wall, and different parts of the drill may become measurable.
+
+Edition 7 treats installation as part of the measurement method. A useful setup must give the intended target a suitable viewing geometry, sufficient coverage, and a position that staff can reproduce next session.
+
+## Separate aiming direction from measurement geometry
+
+For a stationary monostatic radar, radial velocity is the component of target velocity along the line from the radar to the target. Its magnitude in an ideal straight-line case is `|v_r| = v × |cos(theta)|`, where theta is the angle between that sightline and the velocity vector.
+
+The [Stalker PRO II manual](https://stalkerradar.com/sportsradar/documents/011-0093-00_Pro_II_operator_manual.pdf) describes cosine error in sports speed measurements and the dependence of correction on the estimated angle. It is guidance for that particular sports radar, not proof of a millimeter-wave sensor’s performance.
+
+Aiming the antenna at the ball can improve reception. It does not remove the geometric difference between radial speed and total speed when the radar remains to the side of the trajectory. Antenna boresight, line of sight to the target, and target motion direction are distinct directions.
+
+## A lateral offset changes the reading along the lane
+
+Consider a hypothetical horizontal plane with a fixed radar 4 m to the side of a straight lane. A target moves away along that lane at a constant 100 km/h. At a forward distance of 10 m from the radar’s perpendicular projection onto the lane, the sightline distance is `sqrt(10² + 4²)` m.
+
+The ideal radial speed is `100 × 10 / sqrt(10² + 4²)`, approximately **92.85 km/h**. At 20 m forward distance, the same calculation gives **98.06 km/h**. The target has not accelerated; its viewing angle has changed.
+
+These are geometry calculations, not field-test data. They ignore height difference, target extent, reflections, and processing effects. In a real three-dimensional setup, height offset also contributes to the angle. A fixed-angle correction may therefore be inappropriate over an entire moving trajectory. Validate the direction estimate and the measurement interval used by any correction algorithm.
+
+## Design coverage around the required event
+
+TI’s [placement application brief](https://www.ti.com/lit/ab/swra758/swra758.pdf) links mounting height, angle, antenna layout, room dimensions, and configuration to coverage. Its examples concern indoor people detection. They provide design principles rather than universal mounting heights for ball tracking.
+
+For a sports pilot, define the observation volume before selecting the bracket location. A serve-speed application might need the early flight segment; another drill might need a later passage through a specified plane. These are different coverage requirements.
+
+Check both azimuth and elevation, near and far boundaries, and the configuration’s region of interest. A nominal field of view should not be treated as a guarantee of equal detection performance everywhere. Test the actual target near the boundaries and record where valid measurements begin and end.
+
+## Treat obstructions and reflections as test conditions
+
+Survey the intended view with the athlete and equipment in their normal positions. Include coaches moving near the lane, ball baskets, fences, and other objects that may obstruct or compete with the desired return. A clear view before practice may differ from the view during a drill.
+
+MathWorks’ [multipath ghost example](https://www.mathworks.com/help/radar/ug/simulate-radar-ghosts-due-to-multipath-return.html) demonstrates, through simulation, how extra reflections can generate apparent targets and even tracks. It is not a measured sports-venue benchmark. The engineering implication is to test plausible reflecting surfaces rather than accepting every stable track as a real object.
+
+Its [propagation example](https://www.mathworks.com/help/radar/ug/modeling-the-propagation-of-rf-signals.html) also models ground-reflection effects and signal fading as geometry changes. That supports checking height and surface conditions in the intended venue; it does not predict a particular court’s loss or establish one universally optimal height.
+
+## A proposed placement comparison
+
+For an initial single-lane ball-speed pilot, our suggested procedure is:
+
+1. **Define one metric and interval.** Specify radial speed or a validated total-speed estimate, and the flight segment or event location.
+2. **Record candidate installations.** Measure sensor position, height, orientation, and lane coordinates. Retain photos, mount details, firmware, configuration, and correction settings.
+3. **Collect synchronized reference data.** Use a suitable reference for the same target, event, and metric. Test representative speeds, directions, and distances at each candidate position.
+4. **Include difficult and empty scenes.** Check boundary shots, nearby movement, reflective backgrounds, missed events, and false events. Keep observed and predicted track sections distinguishable.
+5. **Repeat after reinstallation.** Have staff remove and restore the device using the installation record. Quantify whether the resulting measurements remain acceptable for the intended decision.
+
+Compare error, valid-event rate, wrong-target selections, coverage, and latency. Define acceptance criteria beforehand. A mount producing a low average error but regularly missing the required release segment may be unsuitable for that metric.
+
+## Make the installation reproducible
+
+Mark the mounting point and lane reference, specify the permitted orientation adjustment, and record the final configuration. Use a stable mount and keep it out of the active flight path and player movement area. These are practical installation recommendations, not a substitute for the instrument’s own instructions or venue requirements.
+
+Recheck the setup after relocation, a changed enclosure or bracket, or a material change to the surrounding scene. If placement changes, establish comparability before treating a change in readings as athletic progress.
+
+## Evidence and limits
+
+The manufacturer documents support geometry and coverage principles. The cited multipath examples are simulations. The worked calculation is idealized, and the sports comparison procedure is an editorial proposal. This edition reports no new sports experiment or validated MicroDetect installation specification.
+
+A useful placement recommendation states which target, viewing volume, metric, and operating conditions it has been tested for. Next in this series: turning radar signals into useful coaching feedback.
+
+[Read edition 6: Understanding Radar Accuracy in Sports](/insights/en-understanding-radar-accuracy-in-sports)
+
+## Sources and further reading
+
+1. [Texas Instruments: Best Practices for Placement and Angle of mmWave Radar Devices](https://www.ti.com/lit/ab/swra758/swra758.pdf).
+2. [Stalker Radar: PRO II Owner’s Manual, Calculating and Compensating for Angle Errors](https://stalkerradar.com/sportsradar/documents/011-0093-00_Pro_II_operator_manual.pdf).
+3. [MathWorks: Simulate Radar Ghosts Due to Multipath Return](https://www.mathworks.com/help/radar/ug/simulate-radar-ghosts-due-to-multipath-return.html).
+4. [MathWorks: Modeling the Propagation of Radar Signals](https://www.mathworks.com/help/radar/ug/modeling-the-propagation-of-rf-signals.html).
