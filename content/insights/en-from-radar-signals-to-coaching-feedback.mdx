@@ -1,0 +1,88 @@
+export const meta = {
+  "title": "From Radar Signals to Coaching Feedback",
+  "description": "Turn sports radar measurements into useful feedback with event definitions, quality checks, an honest ten-attempt example, and a plan to test retention and transfer.",
+  "coverImage": "/insights/en-from-radar-signals-to-coaching-feedback.png",
+  "date": "2026-12-14",
+  "category": "Sports Radar",
+  "tags": [
+    "sports radar",
+    "coaching feedback",
+    "motor learning",
+    "measurement quality",
+    "validation"
+  ],
+  "readingTime": "7 min read"
+};
+
+# From Radar Signals to Coaching Feedback
+
+A coach sees “100 km/h” on a screen. Before that number can guide practice, several questions need answers: which attempt produced it, which part of the movement was measured, and was the target actually observed? A fast display can still deliver misleading feedback if it attaches the wrong number to the next attempt.
+
+Edition 8 explains a proposed workflow for turning sports radar measurements into useful feedback. It builds on [edition 7’s installation guidance](/insights/en-why-radar-sensor-placement-matters-in-sports). The workflow and numerical example below are design proposals, not results from a validated MicroDetect sports product.
+
+## Keep measurement and interpretation separate
+
+A practical processing chain is: radar samples → detections → associated target or event → defined metric → feedback → a decision about the next practice block.
+
+The first transitions require signal processing and target association. Texas Instruments’ [xWRL6432 motion-detection demo documentation](https://software-dl.ti.com/ra-processors/esd/MMWAVE-L-SDK/05_04_00_01/exports/api_guide_xwrL64xx/MOTION_AND_PRESENCE_DETECTION_DEMO.html) describes a configuration that produces a point cloud suitable for input to a tracker. That documents a software capability in a particular SDK and configuration. It does not establish reliable ball tracking or useful coaching feedback for a sports drill.
+
+The later transitions require additional decisions. A tracker identifier is not automatically an athlete’s identity. A moving reflection is not automatically a ball release. A radial speed is not automatically total speed. Define the target, event boundaries, measurement interval, and speed convention before building a feedback screen.
+
+Put a quality gate before the displayed result. For a proposed ball-speed drill, accept an event only when the intended target is associated sufficiently well, the relevant interval is observed, and the configuration’s validated operating conditions apply. Define and test those acceptance rules for the actual system. If the event fails, show “measurement unavailable” with the attempt identifier. Do not reuse the previous result or replace missing values with zero.
+
+## Give every result enough context
+
+A proposed event record should retain:
+
+- Session and attempt identifiers, the intended target, and the observed time interval.
+- Metric name, units, and definition: for example, peak radial speed within a specified interval, rather than an unexplained “speed.”
+- Measurement time and display time, with synchronized clocks where separate devices are involved.
+- Installation, calibration, firmware, and processing versions needed to reproduce the measurement.
+- Validity status and rejection reason; whether any displayed portion is an observation, interpolation, or prediction.
+
+Measure delay from the relevant event to the visible result, including processing and transmission. Choose an acceptable delay for the drill and test whether late results become confused with later attempts. This article proposes no universal latency requirement.
+
+For the athlete-facing view, start with one metric tied to the agreed practice goal. Keep detailed diagnostics available to staff. If speed is the measured outcome, a coach might ask the athlete to repeat the same drill and review a block of attempts. Speed alone does not identify the joint action that should change, diagnose fatigue, or establish injury risk.
+
+## A hypothetical ten-attempt block
+
+Suppose a ball-speed drill has ten attempts, of which eight satisfy pre-established measurement rules. Their values, in km/h, are:
+
+`98, 99, 100, 100, 101, 101, 102, 103`
+
+For this calculation, assume all eight represent the same defined speed metric under the same setup. The median is **100.5 km/h**. If an illustrative target band is **98–102 km/h, inclusive**, seven of the eight valid results lie inside it.
+
+A clear feedback card could therefore say:
+
+- **Median: 100.5 km/h**, calculated from eight valid attempts.
+- **Measured: 8/10 attempts**; two measurements unavailable.
+- **Within the illustrative band: 7/8 measured attempts**; the other two attempts cannot be classified.
+
+The band is invented for this example, not a recommended training target. Neither 8/10 nor 7/8 is an accuracy score. Showing only successful measurements can conceal a problem if missing events occur especially at high speeds or difficult angles. Keep the complete attempt log and investigate that pattern before comparing sessions.
+
+A change from 100.5 to 101 km/h would not, by itself, prove improvement. Check measurement uncertainty, repeatability, and comparability of the drill. The [JCGM vocabulary’s definition of measurement uncertainty](https://jcgm.bipm.org/vim/en/2.26.html) includes contributions from systematic effects as well as other sources. A smooth curve or a narrow spread within one block does not establish that the measurement is unbiased.
+
+## Feedback timing is an experimental choice
+
+Motor-learning research offers reasons to test feedback delivery, but no simple rule for every radar drill. In [Grand and colleagues’ beanbag-toss experiment](https://pubmed.ncbi.nlm.nih.gov/26163375/), participants choosing when to receive feedback had better next-day transfer accuracy than participants receiving matched schedules. They did not have better retention accuracy or greater consistency on retention or transfer tests.
+
+In [St Germain and colleagues’ two experiments](https://pubmed.ncbi.nlm.nih.gov/36163607/), involving 228 participants learning a task with spatial and timing goals, choosing the feedback schedule did not produce a learning advantage. These are controlled motor-learning experiments, not sports-radar trials. Their differing findings do not justify promising that athlete-requested feedback, or feedback after every attempt, will improve every sport.
+
+For a pilot, agree on a delivery method with the coach: after an attempt, after a block, or on request. Keep the drill and information content comparable when testing schedules. Record what was actually shown and when. Treat the selected schedule as a hypothesis to evaluate.
+
+## Validate the measurement and the coaching benefit
+
+First test the measurement chain against an independent reference suited to the same metric and interval, such as a separately validated tracking system or calibrated, synchronized video method. Compare paired events and report errors, missing events, wrong associations, and display delay across relevant speeds, athletes, and placements. Agreement with an unsuitable reference does not establish validity.
+
+Then test the feedback intervention. Predefine the outcome and a meaningful change relative to measurement uncertainty. Compare matched practice conditions, counterbalance order where appropriate, and include a later retention test without the feedback display. A transfer task can assess whether learning extends beyond the practiced conditions. Better scores while watching the screen are evidence about practice performance; lasting learning needs its own assessment.
+
+Established documentation supports parts of radar processing. Experimental studies investigate feedback and learning in particular tasks. The event record, quality gate, and feedback card here are proposed applications that still require sports-specific testing. Keeping those evidence levels separate makes a pilot easier to evaluate and its results easier to trust.
+
+Next: **Measuring Sprint Speed with Radar**.
+
+## Primary sources
+
+- [Texas Instruments: Motion and Presence Detection OOB Demo, MMWAVE-L-SDK 05.04.00.01](https://software-dl.ti.com/ra-processors/esd/MMWAVE-L-SDK/05_04_00_01/exports/api_guide_xwrL64xx/MOTION_AND_PRESENCE_DETECTION_DEMO.html) — implementation scope and point-cloud output.
+- [JCGM VIM, section 2.26: measurement uncertainty](https://jcgm.bipm.org/vim/en/2.26.html) — metrology definition and components.
+- [Grand et al., Human Movement Science (2015), DOI: 10.1016/j.humov.2015.06.013](https://doi.org/10.1016/j.humov.2015.06.013) — original feedback-scheduling experiment; findings summarized from its abstract.
+- [St Germain et al., Psychonomic Bulletin & Review (2023), DOI: 10.3758/s13423-022-02170-5](https://doi.org/10.3758/s13423-022-02170-5) — two original experiments; findings summarized from their abstract.
