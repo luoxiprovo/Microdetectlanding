@@ -1,0 +1,50 @@
+export const meta = {
+  "title": "Measuring Sprint Speed with Radar",
+  "description": "Set up a radar sprint test, compare peak speed with a matched timing-gate split, and interpret the limits of published sprint studies.",
+  "coverImage": "/insights/en-measuring-sprint-speed-with-radar.png",
+  "date": "2026-12-21",
+  "category": "Sports Radar",
+  "tags": [
+    "sports radar",
+    "sprint speed",
+    "Doppler",
+    "timing gates",
+    "validation"
+  ],
+  "readingTime": "6 min read"
+};
+
+# Measuring Sprint Speed with Radar
+
+A runner covers the final five metres of a sprint in 0.60 seconds. The timing gates give **8.33 m/s** for that segment, while a radar trace might peak at **8.65 m/s** during the same interval. Those hypothetical figures describe different quantities. Decide which one answers the training question before comparing athletes or sessions.
+
+## Pick the quantity before the drill
+
+- **Split time** answers how long a runner took to cover a defined segment. For a standing-start test, record how the clock starts. A start signal, initial movement, and a gate crossing can produce different times.
+- **Split-average speed** is distance divided by elapsed time. Use it to compare performance over a fixed segment, such as a flying five metres after a run-in.
+- **Observed peak speed** is the highest accepted value in a specified radar trace or filtered window. Report the part of the run covered and the filter used. A short run may finish while the athlete is still accelerating.
+- **Model-estimated maximum speed** is an output from fitting a model to the trace. Record the model and fit window. A fitted asymptote may extend beyond speeds observed in the trial.
+
+## Set up for an interpretable speed trace
+
+A stationary monostatic radar measures the line-of-sight component of motion. In the ideal straight-line case, its magnitude is `v × |cos(θ)|`, where θ is the angle between the runner’s direction of travel and the radar-to-target line at that instant. At 15°, a target moving at **9.00 m/s** would give about **8.69 m/s** radially. The angle changes as a runner passes an offset sensor. Near the point closest to a sensor at the side of the lane, radial speed can approach zero even at a steady running speed. [Stalker ATS II owner’s manual](https://www.stalkerradar.com/sportsradar/documents/011-0094-00_Stalker_ATS_II_owners_manual.pdf). [Edition 7 on placement](/insights/en-why-radar-sensor-placement-matters-in-sports).
+
+For a proposed test, put the radar behind the start on the extended lane centerline, outside the running area. Test the mounting height and setback for the specific device. Confirm that a track is present at the first movement and remains usable through the finish. Use one runner at a time, keep other moving people out of the sensing area, and mark the positions of the radar and timing gates for repeat sessions. An unobstructed view and adequate coverage matter at both ends of the run.
+
+FMCW hardware can estimate range and radial velocity from the return signal. A sprint application still has to associate successive detections with the runner. Arms and legs contribute moving returns, and a bystander or reflection can produce a competing return. For an FMCW pilot, check velocity ambiguity limits, the rate at which usable track samples reach the application, and the effect of smoothing on peaks and start times. Preserve gaps rather than filling them with a previous value. [Texas Instruments, The fundamentals of millimeter wave radar sensors](https://www.ti.com/lit/wp/spyy005a/spyy005a.pdf).
+
+## Compare like quantities on the same run
+
+For the hypothetical five-metre example, mark the 25 m and 30 m planes. The gates yield `5 ÷ 0.60 = 8.33 m/s`. To check the radar against them, synchronize clocks and use the same crossing interval. If the radar trace estimates lane-axis speed, its time-weighted mean over that interval is the comparable speed metric. A radar peak of 8.65 m/s is a separate outcome. Near-lane alignment can make radial speed a useful approximation to lane-axis speed, with a residual error to check. If testing a peak itself, compare it against a synchronized position or speed reference, such as calibrated high-speed video with a consistent target landmark and stated processing.
+
+Keep the gate trigger definition in the comparison. A gate can trigger on the first body part crossing its beam, while a radar track can represent a different scattering region. Log unmatched trials, visibility gaps, and wrong detections. Over repeated runs, report paired bias, spread of differences, and the number of valid trials. Establish what change exceeds typical session-to-session variation before interpreting a personal best from the trace.
+
+## What sprint studies establish
+
+**Demonstrated capability.** In a published protocol using a Stalker ATS II, researchers collected speed traces from female field-sport athletes during 40 m sprints. They placed the radar 10 m behind the line at approximately 1 m height and reported a sampling frequency of 46.9 Hz. Their model-derived maximum could differ from the recorded peak. The manufacturer's manual specifies 34.7 GHz for this model. These are details of a particular setup. [Original field study](https://doi.org/10.1080/02640414.2025.2578579). [Instrument manual](https://www.stalkerradar.com/sportsradar/documents/011-0094-00_Stalker_ATS_II_owners_manual.pdf).
+
+**Experimental findings.** In two 30 m sprints by each of 19 amateur rugby players, Zabaloy and colleagues detected a difference between the 10 m split estimate and their radar criterion, and detected no group difference for the 5 m split under that protocol. Individual agreement still needs checking. In another short-sprint study, Simperingham and colleagues found that early splits and some derived force variables were less repeatable than many other radar-derived outcomes. Report which outcome you tested and use repeated efforts when establishing a baseline. [Zabaloy et al.](https://pubmed.ncbi.nlm.nih.gov/33428549/). [Simperingham et al.](https://pubmed.ncbi.nlm.nih.gov/29125040/).
+
+**Proposed application.** A compact FMCW sprint station could show the accepted speed trace alongside a fixed split. Before using it to compare sessions, test the specific hardware and tracking software against the chosen references across the intended speeds, lanes, and athletes. The studies above establish performance for their own instruments and protocols. A MicroDetect implementation would require its own validation.
+
+Next in the series is **Can Radar Track Running Technique?**

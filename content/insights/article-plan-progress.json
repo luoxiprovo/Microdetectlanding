@@ -5,7 +5,7 @@
   "weeklyBatchSize": 2,
   "weeklyBatchRule": "Publish the next pending topic in activeProgram first: one Chinese and one English MDX article, each with a PNG cover. Preserve topics 1–36 as a deferred backlog. Do not backfill or publish that backlog during this 52-edition sports program. Skip a topic only when both language files and covers exist and completion is recorded. Stop when all 52 sports editions are complete.",
   "contentDirectory": "content/insights",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-21",
   "completedFiles": [
     {
       "topicId": 1,
@@ -446,6 +446,26 @@
       "coverImage": "/insights/en-from-radar-signals-to-coaching-feedback.png",
       "coverWorkflow": "deterministic-feedback-workflow",
       "program": "sports-radar-52-week-v2"
+    },
+    {
+      "topicId": 45,
+      "language": "zh-CN",
+      "file": "measuring-sprint-speed-with-radar.mdx",
+      "title": "用雷达测量短跑速度",
+      "completedAt": "2026-12-21",
+      "coverImage": "/insights/measuring-sprint-speed-with-radar.png",
+      "coverWorkflow": "deterministic-sprint-lane-diagram",
+      "program": "sports-radar-52-week-v2"
+    },
+    {
+      "topicId": 45,
+      "language": "en",
+      "file": "en-measuring-sprint-speed-with-radar.mdx",
+      "title": "Measuring Sprint Speed with Radar",
+      "completedAt": "2026-12-21",
+      "coverImage": "/insights/en-measuring-sprint-speed-with-radar.png",
+      "coverWorkflow": "deterministic-sprint-lane-diagram",
+      "program": "sports-radar-52-week-v2"
     }
   ],
   "topics": [
@@ -840,8 +860,11 @@
       "week": 9,
       "zhTitle": "用雷达测量短跑速度",
       "enTitle": "Measuring Sprint Speed with Radar",
-      "status": "pending",
-      "program": "sports-radar-52-week-v2"
+      "status": "completed",
+      "program": "sports-radar-52-week-v2",
+      "zhFile": "measuring-sprint-speed-with-radar.mdx",
+      "enFile": "en-measuring-sprint-speed-with-radar.mdx",
+      "completedAt": "2026-12-21"
     },
     {
       "id": 46,
@@ -1201,8 +1224,8 @@
     "editionCount": 52,
     "scope": "The approved 52-week sports radar plan, published before the preserved industrial backlog.",
     "startedAt": "2026-11-01",
-    "completedEditions": 8,
-    "nextTopicId": 45
+    "completedEditions": 9,
+    "nextTopicId": 46
   },
   "archivedSportsRadarPrograms": [
     {
