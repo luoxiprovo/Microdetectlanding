@@ -5,7 +5,7 @@
   "weeklyBatchSize": 2,
   "weeklyBatchRule": "Publish the next pending topic in activeProgram first: one Chinese and one English MDX article, each with a PNG cover. Preserve topics 1–36 as a deferred backlog. Do not backfill or publish that backlog during this 52-edition sports program. Skip a topic only when both language files and covers exist and completion is recorded. Stop when all 52 sports editions are complete.",
   "contentDirectory": "content/insights",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-28",
   "completedFiles": [
     {
       "topicId": 1,
@@ -466,6 +466,26 @@
       "coverImage": "/insights/en-measuring-sprint-speed-with-radar.png",
       "coverWorkflow": "deterministic-sprint-lane-diagram",
       "program": "sports-radar-52-week-v2"
+    },
+    {
+      "topicId": 46,
+      "language": "zh-CN",
+      "file": "can-radar-track-running-technique.mdx",
+      "title": "雷达能分析跑步技术吗？",
+      "completedAt": "2026-12-28",
+      "coverImage": "/insights/can-radar-track-running-technique.png",
+      "coverWorkflow": "deterministic-step-timing-diagram",
+      "program": "sports-radar-52-week-v2"
+    },
+    {
+      "topicId": 46,
+      "language": "en",
+      "file": "en-can-radar-track-running-technique.mdx",
+      "title": "Can Radar Track Running Technique?",
+      "completedAt": "2026-12-28",
+      "coverImage": "/insights/en-can-radar-track-running-technique.png",
+      "coverWorkflow": "deterministic-step-timing-diagram",
+      "program": "sports-radar-52-week-v2"
     }
   ],
   "topics": [
@@ -871,8 +891,11 @@
       "week": 10,
       "zhTitle": "雷达能分析跑步技术吗？",
       "enTitle": "Can Radar Track Running Technique?",
-      "status": "pending",
-      "program": "sports-radar-52-week-v2"
+      "status": "completed",
+      "program": "sports-radar-52-week-v2",
+      "zhFile": "can-radar-track-running-technique.mdx",
+      "enFile": "en-can-radar-track-running-technique.mdx",
+      "completedAt": "2026-12-28"
     },
     {
       "id": 47,
@@ -1224,8 +1247,8 @@
     "editionCount": 52,
     "scope": "The approved 52-week sports radar plan, published before the preserved industrial backlog.",
     "startedAt": "2026-11-01",
-    "completedEditions": 9,
-    "nextTopicId": 46
+    "completedEditions": 10,
+    "nextTopicId": 47
   },
   "archivedSportsRadarPrograms": [
     {

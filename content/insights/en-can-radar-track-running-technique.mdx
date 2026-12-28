@@ -1,0 +1,83 @@
+export const meta = {
+  "title": "Can Radar Track Running Technique?",
+  "description": "Explore radar cadence and limb-motion measurements, controlled gait-study evidence, and a practical validation plan for running technique metrics.",
+  "coverImage": "/insights/en-can-radar-track-running-technique.png",
+  "date": "2026-12-28",
+  "category": "Sports Radar",
+  "tags": [
+    "sports radar",
+    "running technique",
+    "cadence",
+    "micro-Doppler",
+    "validation"
+  ],
+  "readingTime": "7 min read"
+};
+
+# Can Radar Track Running Technique?
+
+Radar can reveal a runner’s rhythm and aspects of limb motion when the sensor, processing, and viewing geometry suit the task. Turning those observations into an assessment of technique requires a defined metric and a reference measurement. A coach asking about cadence needs a different test from a coach asking about knee angles or foot contact.
+
+Edition 10 builds on the sprint-speed measurements in [edition 9](/insights/en-measuring-sprint-speed-with-radar). It examines what gait experiments have demonstrated and proposes a way to test running metrics in a sports setting.
+
+## Start with the movement quantity
+
+A runner produces several moving reflections. The torso translates, and the arms and legs move relative to it. Their time-varying radial velocities contribute micro-Doppler patterns. Processing can seek repeating events, estimate the velocities associated with particular body regions, or associate detections over time. Each additional output depends on assumptions about which return represents which movement.
+
+For coaching, distinguish these questions:
+
+- **How fast is the runner travelling?** Define the torso or tracked target, direction, and interval used for speed.
+- **How frequently do steps occur?** Define the event used to estimate step time and cadence, and check missed or duplicated events.
+- **Do the left and right sides differ?** Establish reliable side labels before comparing paired steps.
+- **What are the joint angles and contact events?** Validate anatomical landmarks and event timing against suitable references before interpreting them.
+
+A radar peak associated with foot motion may occur at a different instant from foot contact. Ground contact time, one leg’s swing time, and the interval when both feet are airborne have separate definitions. State the one being estimated.
+
+## What controlled studies have validated
+
+**Running and side-specific timing.** Dingyang Wang and colleagues used a 60 GHz MIMO FMCW setup with 15 participants on a treadmill. Their four scenarios included walking, running, and induced left- or right-side limping. They compared leg-specific gait parameters with IMUs. Agreement assessed with intraclass correlation was reported as excellent for the tested parameters except flight time. This establishes experimental capability within that setup and protocol. [Original study, IEEE Access (2021)](https://doi.org/10.1109/ACCESS.2021.3117985).
+
+**Viewing direction matters.** Seifert and colleagues compared radar-derived gait measures against motion capture and ground reaction forces in 19 people walking on a treadmill. Front and rear views produced different results for the timing used to derive stance and flight measures. Their experiment supports checking the viewing direction and each individual metric when designing a test. Its walking protocol provides limited evidence for outdoor sprinting. [Original study, IEEE Journal of Biomedical and Health Informatics](https://pubmed.ncbi.nlm.nih.gov/32406849/).
+
+These studies support specific measured quantities under controlled conditions. Extending a method to outdoor running, higher speeds, different clothing, or multiple athletes requires testing those conditions. A technique score or an injury-risk interpretation would require evidence for that additional output.
+
+## A hypothetical cadence example
+
+Suppose a straight, steady overground run has an independently verified mean speed of **3.00 m/s**. A hypothetical estimator identifies alternating step events **one-third of a second apart** and correctly associates them with the runner. Then:
+
+- Step frequency is `1 ÷ (1/3) = 3 steps/s`.
+- Cadence is `3 × 60 = 180 steps/min`.
+- Mean step length is `3.00 ÷ 3 = 1.00 m/step`.
+- With alternating steps, the same-foot stride spans two steps, giving approximately `2/3 s` and `2.00 m` under the steady-motion assumption.
+
+All numbers here are illustrative. The step-length calculation combines speed and timing across a steady interval. It does not locate the foot at touchdown. During acceleration, use matched intervals and a suitable motion model or independent position measurements. On a treadmill, the runner’s torso may stay nearly fixed relative to the room while the belt moves. An overground speed calculation cannot simply use that near-zero torso speed to estimate treadmill step length.
+
+A missed event could make a reported interval twice as long. An extra peak could make it too short. Keep the event timestamps and rejected intervals so staff can inspect whether an apparent cadence change came from the runner or the processing. Cadence by itself provides no basis for prescribing a universal “correct” running style.
+
+## A proposed sports validation session
+
+Choose one initial outcome, such as cadence over a marked straight segment. Use the intended radar mount, processing version, and trial conditions. Record synchronized video with enough temporal resolution to identify the agreed reference events, and independently label those events. Match the radar’s valid interval to the reference interval.
+
+For each trial, retain the following:
+
+- Speed range, lane geometry, sensor orientation, and the measured time window.
+- Estimated event times, reference event times, missed events, extra events, and any left/right label swaps.
+- Cadence error and timing differences, alongside the number of accepted and rejected intervals.
+- Clothing, footwear, and athlete identifiers needed to test repeatability and generalization with consent.
+
+When the aim is ground contact timing, an instrumented treadmill or force plates with a stated contact threshold can supply an appropriate reference. When the aim is joint angles, use a calibrated motion-capture method with defined anatomical landmarks and coordinate conventions. Validate the quantity the coach plans to use.
+
+Repeat trials to estimate ordinary measurement variation. Include different runners and test a held-out group when training a model. Compare repeated sessions at matched speeds, because changing speed also changes the task. Publish error distributions and failure rates, including failures to separate the legs. A single correlation coefficient gives an incomplete picture of individual agreement.
+
+## From a metric to a coaching decision
+
+A proposed interface could show the accepted cadence interval alongside speed and measurement availability. A coach could review a change with synchronized video, repeat the same drill, and examine whether the measurement is reproducible. A MicroDetect implementation would need its own validation of the hardware, algorithm, and target population before making performance claims.
+
+Technique assessment also depends on the athlete’s goal and the broader movement context. Radar measurements can contribute evidence to that discussion once their uncertainty and operating limits are known. Claims about injury prevention or clinical diagnosis need dedicated studies beyond a cadence experiment.
+
+Next in the series is **Measuring Jumps: Height, Takeoff, and Landing**.
+
+## Primary sources
+
+- [Wang et al., Noncontact Extraction of Biomechanical Parameters in Gait Analysis Using a Multi-Input and Multi-Output Radar Sensor, DOI 10.1109/ACCESS.2021.3117985](https://doi.org/10.1109/ACCESS.2021.3117985). [Author institution’s full-text copy](https://hanyang.scholarworks.kr/api/assets/4410bdc8-a8b9-4641-a783-7a2d36b172c6/download).
+- [Seifert et al., Doppler Radar for the Extraction of Biomechanical Parameters in Gait Analysis, DOI 10.1109/JBHI.2020.2994471](https://doi.org/10.1109/JBHI.2020.2994471). [Indexed original abstract](https://pubmed.ncbi.nlm.nih.gov/32406849/).
