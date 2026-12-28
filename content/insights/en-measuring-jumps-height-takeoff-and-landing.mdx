@@ -1,0 +1,73 @@
+export const meta = {
+  "title": "Measuring Jumps: Height, Takeoff, and Landing",
+  "description": "Define jump height, takeoff and landing events, understand radar geometry, and test a jump-measurement prototype against suitable references.",
+  "coverImage": "/insights/en-measuring-jumps-height-takeoff-and-landing.png",
+  "date": "2026-12-28",
+  "category": "Sports Radar",
+  "tags": [
+    "sports radar",
+    "jump height",
+    "flight time",
+    "takeoff",
+    "validation"
+  ],
+  "readingTime": "7 min read"
+};
+
+# Measuring Jumps: Height, Takeoff, and Landing
+
+A radar can follow moving reflections during a jump. To report a useful height, the system must also define the reference level, identify the relevant target, and validate the events used in its calculation. An apparent improvement can come from a different landing posture or a delayed event detector.
+
+Edition 11 examines vertical jumps and the evidence needed for a sports radar pilot. It follows the discussion of movement metrics in [edition 10](/insights/en-can-radar-track-running-technique).
+
+## Define height and events first
+
+Choose one height definition for the test. The rise of the whole-body centre of mass from takeoff to the apex differs from its rise from quiet standing to the apex. A tracked torso point, a foot clearance, and a reach mark are additional quantities with their own definitions. Record the jump type, arm-swing instructions, starting posture, and the reference level alongside the result.
+
+For a force-platform reference, define takeoff and landing through a stated vertical-force threshold and processing method. A radar detector might instead identify a transition in a foot track or a change in motion. Measure how those estimated times differ from the reference events. The time of a torso’s lowest or highest point can occur at a different instant from loss or resumption of ground contact.
+
+## What radar measures during the jump
+
+FMCW radar estimates range and radial velocity, and suitable antenna arrangements support angle estimation. Mapping a reflection into a vertical coordinate requires a calibrated sensor orientation and adequate elevation information. With sensor height `z_s`, slant range `r`, and elevation angle `α` above horizontal, the ideal coordinate is `z = z_s + r × sin(α)`. Check the antenna configuration and coordinate conventions of the actual sensor. [Texas Instruments, The fundamentals of millimeter wave radar sensors](https://www.ti.com/lit/wp/spyy005a/spyy005a.pdf).
+
+A hypothetical point starts at the same height as a radar, 3.00 m horizontally away, then rises vertically by 0.30 m while staying at that horizontal position. Its slant range changes from 3.00 m to `sqrt(3.00² + 0.30²)`, approximately 3.015 m. A 30 cm vertical rise produces only about **1.50 cm of range change** in this geometry. Converting range change directly into jump height would give a misleading result.
+
+The body also changes shape. Arms, feet, and clothing contribute reflections, and the strongest return can move between body regions. Define the tracked point or cluster, inspect identity changes, and record rejected intervals. A radar point-cloud centroid needs a validated relationship to whole-body centre-of-mass movement before it can serve as a jump-height measure.
+
+## Two calculations and their assumptions
+
+For ballistic flight with negligible air resistance, takeoff-to-apex centre-of-mass rise can be calculated from vertical takeoff velocity as `h = v_to² / (2g)`. If the centre of mass is at the same height at takeoff and landing, the flight-time expression becomes `h = g × T² / 8`. The height reference and equal-height condition matter when comparing methods. Linthorne demonstrates force-platform calculations using flight time and impulse–momentum methods. [Original mechanics study](https://dspace.brunel.ac.uk/handle/2438/1392?mode=full).
+
+Using `g = 9.81 m/s²`, a hypothetical **0.500 s** flight gives `9.81 × 0.500² / 8 = 0.3066 m`, approximately **30.7 cm**. If an event detector reports **0.520 s**, the same formula gives approximately **33.2 cm**. That 20 ms difference changes the estimate by about **2.50 cm**. These are illustrative calculations under the equal-height assumption.
+
+Preserve timestamps, sampling intervals, interpolation rules, and synchronization offsets when evaluating timing error. A smoothed trace can shift an estimated event. Even perfectly timed contact events can yield a biased flight-time height if landing posture changes the centre-of-mass level.
+
+## What primary experiments support
+
+**Landing posture has a measured effect.** Yamashita and colleagues compared force-derived takeoff-velocity and flight-time heights with three-dimensional body measurements. In their vertical-jump experiment, flight-time height averaged 0.025 m higher, accompanied by a lower centre-of-mass level at landing. The result demonstrates a method-dependent bias under that protocol. It supports recording posture and validating the height definition used in a test. [Original study, Applied Sciences (2020)](https://www.mdpi.com/2076-3417/10/3/776).
+
+**Radar hop tracking has experimental support.** The mmPhysio study compared mmWave tracking with marker-based camera measurements during single, triple, and crossover hop tests. The authors reported differences below 8, 10, and 21 cm, respectively, for 75% of measurements. These results concern the tested hop displacement estimates and setup. They provide limited evidence for a vertical-jump height algorithm or precise contact-event timing. [Original study, Sensors (2025)](https://www.mdpi.com/1424-8220/25/18/5751).
+
+## A proposed validation session
+
+Start with one jump type and one outcome, such as takeoff-to-apex centre-of-mass rise. Use a calibrated force platform to estimate vertical takeoff velocity through net-force integration, with body mass, initial conditions, filtering, and thresholds documented. Add synchronized motion capture or calibrated video when checking tracked locations or posture. Match the reference definition to the proposed radar output.
+
+For each attempt, retain:
+
+- Radar position, orientation, elevation coverage, processing version, and accepted track interval.
+- Reference and estimated takeoff and landing times, including missing events and synchronization uncertainty.
+- Height from each method, the reference level, posture observations, and rejection reasons.
+- Paired differences across repeated attempts and different athletes, with error spread and failed-trial counts.
+
+Test whether a change larger than normal measurement variation can be detected across sessions. If a model is trained, reserve athletes for independent testing. Publish failure rates for feet leaving coverage, reflections changing identity, or insufficient elevation information. Keep unavailable results visible in the trial log.
+
+For landing assessment, a radar trace can propose movement timing or displacement metrics for validation. Claims about impact force, loading rate, joint loading, or injury risk require dedicated reference measurements and studies. A MicroDetect jump prototype would need its own validation before making performance claims.
+
+Next in the series is **Tracking Changes of Direction**.
+
+## Primary sources
+
+- [Texas Instruments, The fundamentals of millimeter wave radar sensors](https://www.ti.com/lit/wp/spyy005a/spyy005a.pdf) — range, velocity, and angle measurement principles.
+- [Linthorne, Analysis of standing vertical jumps using a force platform](https://dspace.brunel.ac.uk/handle/2438/1392?mode=full) — force-platform mechanics and height calculations.
+- [Yamashita et al., Effect of Landing Posture on Jump Height Calculated from Flight Time, DOI 10.3390/app10030776](https://doi.org/10.3390/app10030776) — original posture experiment.
+- [Paredes et al., mmPhysio: Millimetre-Wave Radar for Precise Hop Assessment, DOI 10.3390/s25185751](https://doi.org/10.3390/s25185751) — original radar hop-tracking experiment.

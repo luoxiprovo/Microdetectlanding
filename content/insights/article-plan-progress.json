@@ -486,6 +486,26 @@
       "coverImage": "/insights/en-can-radar-track-running-technique.png",
       "coverWorkflow": "deterministic-step-timing-diagram",
       "program": "sports-radar-52-week-v2"
+    },
+    {
+      "topicId": 47,
+      "language": "zh-CN",
+      "file": "measuring-jumps-height-takeoff-and-landing.mdx",
+      "title": "测量跳跃：高度、起跳与落地",
+      "completedAt": "2026-12-28",
+      "coverImage": "/insights/measuring-jumps-height-takeoff-and-landing.png",
+      "coverWorkflow": "deterministic-jump-flight-model",
+      "program": "sports-radar-52-week-v2"
+    },
+    {
+      "topicId": 47,
+      "language": "en",
+      "file": "en-measuring-jumps-height-takeoff-and-landing.mdx",
+      "title": "Measuring Jumps: Height, Takeoff, and Landing",
+      "completedAt": "2026-12-28",
+      "coverImage": "/insights/en-measuring-jumps-height-takeoff-and-landing.png",
+      "coverWorkflow": "deterministic-jump-flight-model",
+      "program": "sports-radar-52-week-v2"
     }
   ],
   "topics": [
@@ -902,8 +922,11 @@
       "week": 11,
       "zhTitle": "测量跳跃：高度、起跳与落地",
       "enTitle": "Measuring Jumps: Height, Takeoff, and Landing",
-      "status": "pending",
-      "program": "sports-radar-52-week-v2"
+      "status": "completed",
+      "program": "sports-radar-52-week-v2",
+      "zhFile": "measuring-jumps-height-takeoff-and-landing.mdx",
+      "enFile": "en-measuring-jumps-height-takeoff-and-landing.mdx",
+      "completedAt": "2026-12-28"
     },
     {
       "id": 48,
@@ -1247,8 +1270,8 @@
     "editionCount": 52,
     "scope": "The approved 52-week sports radar plan, published before the preserved industrial backlog.",
     "startedAt": "2026-11-01",
-    "completedEditions": 10,
-    "nextTopicId": 47
+    "completedEditions": 11,
+    "nextTopicId": 48
   },
   "archivedSportsRadarPrograms": [
     {
